@@ -31,24 +31,20 @@ public class HouseRobberII {
 
     public static int rob(int[] nums) {
         int len = nums.length;
+        if (nums == null || len == 0) return 0;
         if(len == 1){
             return nums[0];
         }
-        int[][] dp = new int[len + 1][2];
-        int maxRob1 = 0, maxRob2 = 0;
-        for (int i = 0; i < len; i++) {
-            if (i < len - 1) {
-                dp[i][0] = Math.max(i >= 2 ? nums[i] + dp[i - 2][0] : nums[i],
-                        i >= 3 ? nums[i] + dp[i - 3][0] : nums[i]);
-                maxRob1 = Math.max(dp[i][0], maxRob1);
-            }
-            if (i > 0) {
-                dp[i][1] = Math.max(i >= 2 ? nums[i] + dp[i - 2][1] : nums[i],
-                        i >= 3 ? nums[i] + dp[i - 3][1] : nums[i]);
-                maxRob2 = Math.max(dp[i][1], maxRob2);
-            }
+        return Math.max(rob_line(0, nums.length, nums), rob_line(1, len-1, nums));
+    }
+    private static int rob_line(int start, int end, int[] nums){
+        int prev =0, best=0;
+        for (int i = start; i < end; i++){
+            int temp = best;
+            best = Math.max(best, prev + nums[i]);
+            prev = temp;
         }
-        return Math.max(maxRob1, maxRob2);
+        return best;
     }
 
 }

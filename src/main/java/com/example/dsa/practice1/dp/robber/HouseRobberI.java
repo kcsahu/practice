@@ -22,12 +22,11 @@ public class HouseRobberI {
     }
 
     private static int rob(int[] nums) {
-        int len = nums.length;
-        int maxRob = 0;
-        for (int i = 0; i < len; i++) {
-            nums[i] = Math.max(i >= 2 ? nums[i] + nums[i - 2] : nums[i],
-                    i >= 3 ? nums[i] + nums[i - 3] : nums[i]);
-            maxRob = Math.max(maxRob, nums[i]);
+        int prev = 0, maxRob = 0;
+        for (int num: nums){
+            int temp = maxRob;
+            maxRob = Math.max(maxRob, prev + num);
+            prev = temp;
         }
         return maxRob;
     }
