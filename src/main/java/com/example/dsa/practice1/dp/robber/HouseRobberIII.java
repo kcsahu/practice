@@ -17,7 +17,7 @@ import com.example.dsa.practice1.common.TreeNode;
  */
 public class HouseRobberIII {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         TreeNode root = BinaryTreeUtil.createBinaryTree(new Integer[]{3, 2, 3, null, 3, null, 1}, 0);
         int result = rob(root);
         System.out.println(result + " " + (result == 7));
@@ -26,23 +26,28 @@ public class HouseRobberIII {
         System.out.println(result + " " + (result == 9));
     }
 
-    private static int rob(TreeNode root) {
-        if (root == null) {
-            return 0;
+    static class Tuple{
+        int robbed, skipped;
+        Tuple(int robbed, int skipped){
+            this.robbed = robbed;
+            this.skipped = skipped;
         }
-        int[] res = postOrder(root);
-        return Math.max(res[0], res[1]);
     }
 
-    private static int[] postOrder(TreeNode node) {
-        if (node == null) {
-            return new int[2];
+    private static Tuple dfs(TreeNode node){
+        if (node == null){
+            return new Tuple(0, 0);
         }
-        int[] left = postOrder(node.left);
-        int[] right = postOrder(node.right);
-        int[] res = new int[2];
-        res[0] = left[1] + right[1] + node.value;
-        res[1] = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
+        Tuple left = dfs(node.left);
+        Tuple right = dfs(node.right);
+        Tuple res = new Tuple(0, 0);
+        res.robbed = node.value + left.skipped + right.skipped;
+        res.skipped = Math.max(left.robbed, left.skipped) + Math.max(right.robbed, right.skipped);
         return res;
+    }
+
+    private static int rob(TreeNode root){
+        Tuple result = dfs(root);
+        return Math.max(result.robbed, result.skipped);
     }
 }
